@@ -1,0 +1,32 @@
+def is_zero(field x) -> field {
+    // Returns 1 if x == 0, else 0 using arithmetic
+    return 1 - x * x * x * x;
+}
+
+def main(field[17] inputs) -> field[1]
+{
+    field bias = inputs[16];
+
+    // Start with first dot product term
+    field dot0 = inputs[0] * inputs[8];
+
+    // Accumulate remaining dot product terms
+    field dot1 = dot0 + inputs[1] * inputs[9];
+    field dot2 = dot1 + inputs[2] * inputs[10];
+    field dot3 = dot2 + inputs[3] * inputs[11];
+    field dot4 = dot3 + inputs[4] * inputs[12];
+    field dot5 = dot4 + inputs[5] * inputs[13];
+    field dot6 = dot5 + inputs[6] * inputs[14];
+    field dot7 = dot6 + inputs[7] * inputs[15];
+
+    // Add bias term
+    field final_dot = dot7 + bias;
+
+    // Check if final_dot == 0
+    field isZero = is_zero(final_dot);
+
+    // result = 1 if final_dot ≠ 0, else 0
+    field result = 1 - isZero;
+
+    return [result];
+}
